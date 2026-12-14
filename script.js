@@ -1,4 +1,4 @@
-const cart=[],$=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)],money=n=>`NT$ ${n}`;let toastTimer;
+const cart=[],$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],money=n=>`NT$ ${n}`;let toastTimer;
 let customer = null, pendingOrderAction = null, loginMode = "register";
 function openCustomerGate(action){pendingOrderAction=action;$("#customerModal").classList.add("open");$("#customerModal").setAttribute("aria-hidden","false");$("#customerMessage").textContent="";}
 function closeCustomerGate(){$("#customerModal").classList.remove("open");$("#customerModal").setAttribute("aria-hidden","true");}
@@ -11,7 +11,7 @@ $(".add-button").forEach(b=>b.addEventListener("click",()=>requireCustomer(()=>a
 $$(".tab").forEach(t=>t.addEventListener("click",()=>{$$(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");$$(".product-card").forEach(c=>c.style.display=t.dataset.filter==="all"||c.dataset.category===t.dataset.filter?"":"none")}));
 function builderPrice(){const s=$("#drinkSelect"),p=+s.options[s.selectedIndex].dataset.price+$$('#order input[type="checkbox"]:checked').length*10;$("#builderTotal").textContent=money(p)}
 $("#drinkSelect").addEventListener("change",builderPrice);$$('#order input[type="checkbox"]').forEach(x=>x.addEventListener("change",builderPrice));
-$("#addCustom").addEventListener("click",()=>{const s=$("#drinkSelect"),t=$$('#order input[type="checkbox"]:checked').map(x=>x.value),p=+s.options[s.selectedIndex].dataset.price;addToCart({name:s.value,price:p+t.length*10,details:$("#sugar").value+", "+$("#ice").value+(t.length?", "+t.join(", "):"")})});
+$("#addCustom").addEventListener("click",()=>requireCustomer(()=>{const s=$("#drinkSelect"),t=$$('#order input[type="checkbox"]:checked').map(x=>x.value),p=+s.options[s.selectedIndex].dataset.price;addToCart({name:s.value,price:p+t.length*10,details:$("#sugar").value+", "+$("#ice").value+(t.length?", "+t.join(", "):"")})}));
 $("#cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(b){cart.splice(+b.dataset.remove,1);renderCart()}});
 $("#checkout").addEventListener("click",()=>{if(!cart.length)return showToast("Add a drink first.");requireCustomer(()=>{showToast("Demo order complete! Thank you ♡");cart.length=0;renderCart()})});
 $("#feedbackForm").addEventListener("submit",e=>{e.preventDefault();$("#formMessage").textContent="Thank you! Your feedback was recorded for this demo.";e.target.reset()});
