@@ -106,3 +106,7 @@ body.modal-open{overflow:hidden}
 
 /* Clear call-to-action buttons on special offers */
 .offer-button{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:10px 14px;background:#5b392b;color:#fff8f0;border:1px solid #5b392b;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.4px;transition:background .2s,transform .2s}.offer-button:hover{background:#9b6254;border-color:#9b6254;transform:translateY(-2px)}.offer-button:focus-visible{outline:3px solid #dca99a;outline-offset:3px}
+
+
+/* Clickable special offers in order review */
+.promo-choice{border-radius:6px;padding:11px 9px;transition:background .18s,border-color .18s}.promo-choice:hover{background:#fff8f0}.promo-choice:has(input:checked),.promo-choice.promo-selected{background:#fff8f0;outline:1px solid #c88d7c}.promo-choice input{width:16px;height:16px;cursor:pointer}.promo-choice span{flex:1}.promo-choice .promo-status{color:#9a7162}.promo-choice:has(input:checked) .promo-status{color:#66805c;font-weight:700}.promo-feedback{margin:8px 0 12px;padding:10px 12px;background:#f8eee7;border-radius:5px;color:#8d6657;font-size:11px;line-height:1.5}.promo-feedback-active{background:#edf3e7;color:#58734d}.promo-clear{border:0;background:transparent;color:#947568;font-size:10px;text-decoration:underline;cursor:pointer;padding:8px 0}.promo-clear:hover{color:#5b392b}
