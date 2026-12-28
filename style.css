@@ -217,3 +217,11 @@ body.dark-mode .limited-banner{background:#49352d}
 body.dark-mode .limited-menu-heading h2{color:#f3dfd0}
 body.dark-mode .limited-menu-heading>p:not(.eyebrow){color:#d8c2b4}
 @media(max-width:680px){.limited-menu-heading h2{font-size:36px}}
+
+
+/* Strong, clear navigation contrast in dark mode */
+body.dark-mode .site-header{background:#1b1715;border-bottom:1px solid #49352d}
+body.dark-mode .site-header nav a{color:#ffffff!important;font-weight:800!important;opacity:1!important;text-shadow:0 0 0 transparent}
+body.dark-mode .site-header nav a:hover,
+body.dark-mode .site-header nav a.active{color:#ffc49e!important}
+@media(max-width:680px){body.dark-mode .site-header nav{background:#1b1715;border-top:1px solid #49352d}}
