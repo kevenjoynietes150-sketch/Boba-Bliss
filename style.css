@@ -52,3 +52,21 @@
 .quantity-control{display:flex;align-items:center;gap:8px;margin-top:8px}.quantity-control button{border:1px solid #eadbd0;background:#fff8f0;color:#5b392b;border-radius:4px;min-width:25px;height:25px;cursor:pointer}.quantity-control b{font-size:11px}.quantity-control .remove-item{border:0;background:transparent;color:#b8786c;font-size:10px;width:auto}
 .order-review{border-top:1px solid #eee2d8;margin-top:15px;padding-top:15px}.order-review h4{font:700 18px "Playfair Display",serif;margin:0 0 12px}.review-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f2e9e2;font-size:11px}.review-line small{display:block;color:#a48d7f;margin-top:4px;font-size:9px}.review-back{width:100%;border:0;background:none;color:#956b5c;padding:13px 5px;cursor:pointer;font-size:11px}
 @media(max-width:680px){.cart-line{grid-template-columns:54px minmax(0,1fr) auto}.cart-thumb{width:54px;height:62px}.line-subtotal{font-size:10px}}
+
+/* Final review editing and optional promotion selection */
+.review-line{align-items:flex-start}
+.review-actions{display:flex;align-items:center;gap:6px;margin-top:8px}
+.review-actions button{border:1px solid #eadbd0;background:#fff8f0;color:#5b392b;border-radius:4px;min-width:25px;height:25px;cursor:pointer;font-size:10px}
+.review-actions .review-remove{border:0;background:transparent;color:#b8786c;width:auto}
+.review-promotions{background:#fbf3ec;border:1px solid #eee2d8;padding:13px;margin:14px 0}
+.review-promotions h5{font:700 15px "Playfair Display",serif;margin:0 0 5px;color:#5b392b}
+.review-promotions>p{font-size:10px;color:#92796b;margin:0 0 10px}
+.promo-choice{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-top:1px solid #eee2d8;cursor:pointer}
+.promo-choice input{margin:2px 0 0;accent-color:#bd786a}
+.promo-choice span,.promo-choice small{display:block}
+.promo-choice b{font-size:11px;color:#5b392b}
+.promo-choice small{font-size:9px;color:#92796b;margin-top:3px}
+.promo-disabled{opacity:.48;cursor:not-allowed}
+.review-discount{display:flex;justify-content:space-between;padding:8px 0;color:#66805c;font-size:11px}
+.review-discount b{color:#66805c}
+#confirmOrder:disabled{opacity:.5;cursor:not-allowed}
