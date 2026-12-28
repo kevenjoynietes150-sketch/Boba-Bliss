@@ -102,3 +102,7 @@ body.modal-open{overflow:hidden}
 .cart-modal .review-promotions{border-radius:8px}
 .cart-modal .modal-close{z-index:2}
 @media(max-width:600px){.cart-modal{padding:25px 18px}.cart-modal>h2{font-size:27px}.cart-modal .cart-items{max-height:38vh}}
+
+
+/* Clear call-to-action buttons on special offers */
+.offer-button{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:10px 14px;background:#5b392b;color:#fff8f0;border:1px solid #5b392b;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.4px;transition:background .2s,transform .2s}.offer-button:hover{background:#9b6254;border-color:#9b6254;transform:translateY(-2px)}.offer-button:focus-visible{outline:3px solid #dca99a;outline-offset:3px}
