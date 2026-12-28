@@ -267,3 +267,19 @@ body.dark-mode header.site-header .menu-toggle:focus-visible{
   outline:2px solid #ffe0c8!important;
   outline-offset:3px;
 }
+
+
+/* Use a light, high-contrast hamburger icon in dark mode */
+body.dark-mode header.site-header .menu-toggle{
+  color:#ffffff!important;
+  background:#3a302b!important;
+  border:1px solid #ffffff!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+body.dark-mode header.site-header .menu-toggle:hover,
+body.dark-mode header.site-header .menu-toggle:focus-visible{
+  color:#17110f!important;
+  background:#ffffff!important;
+  border-color:#ffffff!important;
+}
