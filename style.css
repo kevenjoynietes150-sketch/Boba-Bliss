@@ -283,3 +283,20 @@ body.dark-mode header.site-header .menu-toggle:focus-visible{
   background:#ffffff!important;
   border-color:#ffffff!important;
 }
+
+
+/* Final override: force the hamburger glyph itself to render white */
+@media(max-width:680px){
+  body.dark-mode .site-header button#menuToggle{
+    display:block!important;
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+    background-color:#3a302b!important;
+    border:2px solid #ffffff!important;
+    opacity:1!important;
+    filter:none!important;
+    text-shadow:0 0 2px #ffffff!important;
+    font-size:28px!important;
+    line-height:1!important;
+  }
+}
