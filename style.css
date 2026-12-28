@@ -194,3 +194,16 @@ body.dark-mode .contact-details {
   color:#f0c9b7;
 }
 
+
+
+/* Limited-edition drinks section */
+.limited-section{background:#fff9f4}
+.limited-banner{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:-8px 0 25px;padding:15px 18px;background:#684737;color:#fff4e9;border-radius:4px}
+.limited-banner span{font-size:9px;letter-spacing:2px;color:#f0c5ae;font-weight:700}
+.limited-banner b{font-family:"Playfair Display",serif;font-size:17px;font-weight:600}
+.limited-card{border-color:#e9d3c4}
+.limited-card .product-art small{background:#684737;color:#fff4e9}
+.limited-card .add-button{background:#684737;color:#fff4e9}
+body.dark-mode .limited-section{background:#24201d}
+body.dark-mode .limited-banner{background:#49352d}
+@media(max-width:680px){.limited-banner{align-items:flex-start;flex-direction:column;gap:6px}.limited-banner b{font-size:15px}}
