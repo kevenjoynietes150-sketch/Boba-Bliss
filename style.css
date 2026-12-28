@@ -231,3 +231,13 @@ body.dark-mode .site-header nav a.active{color:#ffc49e!important}
 body:not(.dark-mode) .site-header nav a{color:#5b392b!important;font-weight:800!important;opacity:1!important}
 body:not(.dark-mode) .site-header nav a:hover,
 body:not(.dark-mode) .site-header nav a.active{color:#a65343!important}
+
+
+/* Force a dark navigation bar and high-contrast links in dark mode */
+body.dark-mode header.site-header{background:#17110f!important;background-color:#17110f!important;border-bottom:2px solid #654536!important}
+body.dark-mode header.site-header nav{background:#17110f!important}
+body.dark-mode header.site-header nav a,
+body.dark-mode header.site-header nav a:link,
+body.dark-mode header.site-header nav a:visited{color:#fffaf2!important;font-size:13px!important;font-weight:900!important;opacity:1!important;text-shadow:0 1px 1px #000!important}
+body.dark-mode header.site-header nav a:hover,
+body.dark-mode header.site-header nav a.active{color:#ffc49e!important}
