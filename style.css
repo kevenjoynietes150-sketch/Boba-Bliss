@@ -193,3 +193,11 @@ body.dark-mode .hero-bottom {
 body.dark-mode .contact-details {
   color:#f0c9b7;
 }
+
+
+/* Elegant icons beside the main navigation links */
+.site-header nav a{display:inline-flex;align-items:center;gap:7px}
+.site-header nav .nav-icon{display:inline-grid;place-items:center;width:17px;height:17px;color:#bd806d;font-size:16px;line-height:1;transition:transform .2s ease,color .2s ease}
+.site-header nav a:hover .nav-icon,
+.site-header nav a.active .nav-icon{color:#8f594b;transform:translateY(-1px)}
+body.dark-mode .site-header nav .nav-icon{color:#efbca8}
