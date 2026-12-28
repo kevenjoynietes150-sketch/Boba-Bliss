@@ -83,7 +83,7 @@ $$(".add-button").forEach(b=>b.addEventListener("click",()=>{
 $$(".tab").forEach(t=>t.addEventListener("click",()=>{
   $$(".tab").forEach(x=>x.classList.remove("active"));
   t.classList.add("active");
-  $$(".product-card").forEach(c=>c.style.display=t.dataset.filter==="all"||c.dataset.category===t.dataset.filter?"":"none")
+  $(".product-card").forEach(c=>c.style.display=t.dataset.filter==="all"||c.dataset.category===t.dataset.filter?"":"none");const limitedHeading=$(".limited-menu-heading"),limitedGrid=$(".limited-menu-grid");if(limitedHeading&&limitedGrid){const showLimited=t.dataset.filter==="all"||t.dataset.filter==="limited";limitedHeading.style.display=showLimited?"":"none";limitedGrid.style.display=showLimited?"":"none"}
 }));
 function builderPrice(){
   const s=$("#drinkSelect"),p=+s.options[s.selectedIndex].dataset.price+$$('#order input[type="checkbox"]:checked').length*10;
