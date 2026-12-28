@@ -263,3 +263,21 @@ const sections=$$("main section[id]"),observer=new IntersectionObserver(entries=
 sections.forEach(s=>observer.observe(s));
 $("#year").textContent=new Date().getFullYear();
 renderCart();
+
+
+// Light and dark mode toggle. The choice is saved on this device.
+const themeToggle=$("#themeToggle");
+function applyTheme(mode){
+  const dark=mode==="dark";
+  document.body.classList.toggle("dark-mode",dark);
+  themeToggle.textContent=dark?"☀️":"🌙";
+  themeToggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
+  themeToggle.title=dark?"Switch to light mode":"Switch to dark mode";
+}
+const savedTheme=localStorage.getItem("bobaBlissTheme")||"light";
+applyTheme(savedTheme);
+themeToggle.addEventListener("click",()=>{
+  const next=document.body.classList.contains("dark-mode")?"light":"dark";
+  applyTheme(next);
+  localStorage.setItem("bobaBlissTheme",next);
+});
