@@ -241,3 +241,11 @@ body.dark-mode header.site-header nav a:link,
 body.dark-mode header.site-header nav a:visited{color:#fffaf2!important;font-size:13px!important;font-weight:900!important;opacity:1!important;text-shadow:0 1px 1px #000!important}
 body.dark-mode header.site-header nav a:hover,
 body.dark-mode header.site-header nav a.active{color:#ffc49e!important}
+
+
+/* Rich accent color for dark-mode navigation links */
+body.dark-mode header.site-header nav a,
+body.dark-mode header.site-header nav a:link,
+body.dark-mode header.site-header nav a:visited{color:#f2b58f!important;font-weight:900!important;opacity:1!important;text-shadow:0 1px 2px #000!important}
+body.dark-mode header.site-header nav a:hover,
+body.dark-mode header.site-header nav a.active{color:#ffe0c8!important}
