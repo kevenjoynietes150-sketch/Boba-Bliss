@@ -113,3 +113,21 @@ body.modal-open{overflow:hidden}
 
 /* Promotion add/remove controls and always-visible order breakdown */
 .review-subtotal{border-top:1px solid #eee2d8;margin-top:12px}.promo-choice{display:flex;align-items:center;justify-content:space-between;gap:12px}.promo-choice>span{min-width:0}.promo-action{flex:0 0 auto;border:0;border-radius:4px;padding:8px 15px;font-size:10px;font-weight:700;cursor:pointer}.promo-add{background:#5b392b;color:#fff8f0}.promo-add:hover{background:#9b6254}.promo-remove{background:#f3e3dc;color:#a65f50}.promo-remove:hover{background:#ead2c7}
+
+/* Center the final Order Done action and give it a clear, polished finish */
+#confirmOrder{
+  display:flex;align-items:center;justify-content:center;
+  width:min(100%,360px);min-height:58px;margin:22px auto 12px;
+  padding:17px 28px;border:1px solid #9b6254;border-radius:999px;
+  background:linear-gradient(135deg,#6b4433 0%,#a96f5d 55%,#c58b78 100%);
+  color:#fffaf4;font-size:15px;font-weight:800;letter-spacing:.7px;
+  box-shadow:0 10px 24px rgba(91,57,43,.22);
+  cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+  animation:orderDoneFadeIn .45s ease both;
+}
+#confirmOrder:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 15px 30px rgba(91,57,43,.28);filter:brightness(1.06)}
+#confirmOrder:active:not(:disabled){transform:translateY(0) scale(.985)}
+#confirmOrder:focus-visible{outline:3px solid #dca99a;outline-offset:4px}
+#confirmOrder:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+@keyframes orderDoneFadeIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#confirmOrder{animation:none;transition:none}}
