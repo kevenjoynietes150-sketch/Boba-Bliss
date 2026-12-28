@@ -207,3 +207,13 @@ body.dark-mode .contact-details {
 body.dark-mode .limited-section{background:#24201d}
 body.dark-mode .limited-banner{background:#49352d}
 @media(max-width:680px){.limited-banner{align-items:flex-start;flex-direction:column;gap:6px}.limited-banner b{font-size:15px}}
+
+
+/* Limited flavors are displayed as a separate group inside the main menu */
+.limited-menu-heading{margin:48px 0 22px;padding-top:32px;border-top:1px solid #eadbd0}
+.limited-menu-heading h2{font-family:"Playfair Display",serif;font-size:42px;line-height:1.1;margin:0 0 12px;color:#4a3025}
+.limited-menu-heading>p:not(.eyebrow){font-size:13px;line-height:1.7;color:#92796b;max-width:420px}
+.limited-menu-heading .limited-banner{margin:20px 0 0}
+body.dark-mode .limited-menu-heading h2{color:#f3dfd0}
+body.dark-mode .limited-menu-heading>p:not(.eyebrow){color:#d8c2b4}
+@media(max-width:680px){.limited-menu-heading h2{font-size:36px}}
