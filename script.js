@@ -7,9 +7,15 @@ function closeAddModal(){ $("#addModal").hidden=true;document.body.classList.rem
 function addToCart(item){const found=cart.find(i=>i.name===item.name&&i.details===item.details);if(found)found.qty++;else cart.push({...item,qty:1});selectedPromo="";renderCart();openAddModal(item)}
 $("#closeAddModal").addEventListener("click",closeAddModal);
 $("#continueShopping").addEventListener("click",closeAddModal);
-$("#viewCart").addEventListener("click",()=>{closeAddModal();document.querySelector("#order").scrollIntoView({behavior:"smooth"})});
+$("#viewCart").addEventListener("click",()=>{closeAddModal();openCartModal()});
 $("#addModal").addEventListener("click",e=>{if(e.target.id==="addModal")closeAddModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#addModal").hidden)closeAddModal()});
+const cartPanel=$(".cart-panel");$("#cartModal").querySelector(".cart-modal").appendChild(cartPanel);
+function openCartModal(){$("#cartModal").hidden=false;document.body.classList.add("modal-open");renderCart();$("#closeCartModal").focus()}
+function closeCartModal(){$("#cartModal").hidden=true;document.body.classList.remove("modal-open")}
+$("#openCart").addEventListener("click",openCartModal);
+$("#closeCartModal").addEventListener("click",closeCartModal);
+$("#cartModal").addEventListener("click",e=>{if(e.target.id==="cartModal")closeCartModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#addModal").hidden)closeAddModal();if(!$("#cartModal").hidden)closeCartModal()}});
 $$(".add-button").forEach(b=>b.addEventListener("click",()=>{const card=b.closest(".product-card");addToCart({name:b.dataset.name,price:+b.dataset.price,image:card.querySelector(".product-art img").src,category:card.dataset.category})}));
 $$(".tab").forEach(t=>t.addEventListener("click",()=>{$$(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");$$(".product-card").forEach(c=>c.style.display=t.dataset.filter==="all"||c.dataset.category===t.dataset.filter?"":"none")}));
 function builderPrice(){const s=$("#drinkSelect"),p=+s.options[s.selectedIndex].dataset.price+$$('#order input[type="checkbox"]:checked').length*10;$("#builderTotal").textContent=money(p)}
@@ -25,7 +31,7 @@ $("#checkout").addEventListener("click",reviewOrder);
 $("#reviewItems").addEventListener("click",e=>{const q=e.target.closest("[data-review-qty]"),r=e.target.closest("[data-review-remove]");if(q){changeQty(+q.dataset.reviewQty,+q.dataset.change);if(cart.length)renderReview();else renderCart()}else if(r){cart.splice(+r.dataset.reviewRemove,1);selectedPromo="";if(cart.length)renderReview();else renderCart()}});
 $("#reviewPromos").addEventListener("change",e=>{if(e.target.name==="reviewPromo"){selectedPromo=e.target.value;renderReview()}});
 $("#backToCart").addEventListener("click",()=>{$("#orderReview").hidden=true;$("#checkout").hidden=false});
-$("#confirmOrder").addEventListener("click",()=>{if(!cart.length)return;showToast("Order done! Thank you ♡");cart.length=0;selectedPromo="";renderCart();document.querySelector("#order").scrollIntoView({behavior:"smooth"})});
+$("#confirmOrder").addEventListener("click",()=>{if(!cart.length)return;showToast("Order done! Thank you ♡");cart.length=0;selectedPromo="";renderCart();closeCartModal()});
 $("#feedbackForm").addEventListener("submit",e=>{e.preventDefault();$("#formMessage").textContent="Thank you! Your feedback was recorded for this sample site.";e.target.reset()});
 $("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));$$("nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
 const sections=$$("main section[id]"),observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const a=$(`nav a[href="#${e.target.id}"]`);if(a){$$("nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active");document.title=a.textContent+" | Boba Bliss"}}}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(s=>observer.observe(s));$("#year").textContent=new Date().getFullYear();renderCart();
