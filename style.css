@@ -225,3 +225,9 @@ body.dark-mode .site-header nav a{color:#ffffff!important;font-weight:800!import
 body.dark-mode .site-header nav a:hover,
 body.dark-mode .site-header nav a.active{color:#ffc49e!important}
 @media(max-width:680px){body.dark-mode .site-header nav{background:#1b1715;border-top:1px solid #49352d}}
+
+
+/* Keep navigation links bold and readable in light mode too */
+body:not(.dark-mode) .site-header nav a{color:#5b392b!important;font-weight:800!important;opacity:1!important}
+body:not(.dark-mode) .site-header nav a:hover,
+body:not(.dark-mode) .site-header nav a.active{color:#a65343!important}
