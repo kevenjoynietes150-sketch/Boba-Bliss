@@ -15,7 +15,7 @@ function closeCartModal(){$("#cartModal").hidden=true;document.body.classList.re
 $("#openCart").addEventListener("click",openCartModal);
 $("#closeCartModal").addEventListener("click",closeCartModal);
 $("#cartModal").addEventListener("click",e=>{if(e.target.id==="cartModal")closeCartModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#addModal").hidden)closeAddModal();if(!$("#cartModal").hidden)closeCartModal()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#addModal").hidden)closeAddModal();if(!$("#cartModal").hidden)closeCartModal();if(!$("#thankYouModal").hidden)closeThankYou()}});
 $$(".add-button").forEach(b=>b.addEventListener("click",()=>{const card=b.closest(".product-card");addToCart({name:b.dataset.name,price:+b.dataset.price,image:card.querySelector(".product-art img").src,category:card.dataset.category})}));
 $$(".tab").forEach(t=>t.addEventListener("click",()=>{$$(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");$$(".product-card").forEach(c=>c.style.display=t.dataset.filter==="all"||c.dataset.category===t.dataset.filter?"":"none")}));
 function builderPrice(){const s=$("#drinkSelect"),p=+s.options[s.selectedIndex].dataset.price+$$('#order input[type="checkbox"]:checked').length*10;$("#builderTotal").textContent=money(p)}
@@ -33,7 +33,10 @@ $("#checkout").addEventListener("click",reviewOrder);
 $("#reviewItems").addEventListener("click",e=>{const q=e.target.closest("[data-review-qty]"),r=e.target.closest("[data-review-remove]");if(q){changeQty(+q.dataset.reviewQty,+q.dataset.change)}else if(r){cart.splice(+r.dataset.reviewRemove,1);if(cart.length){renderCartContentsOnly();renderReview()}else{renderCart();showToast("Your cart is now empty.")}}});
 $("#reviewPromos").addEventListener("click",e=>{const b=e.target.closest("[data-promo-action]");if(!b)return;const id=b.dataset.promoAction;selectedPromo=selectedPromo===id?"":id;renderReview()});
 $("#backToCart").addEventListener("click",()=>{$("#orderReview").hidden=true;$("#checkout").hidden=false});
-$("#confirmOrder").addEventListener("click",()=>{if(!cart.length)return;showToast("Order done! Thank you ♡");cart.length=0;selectedPromo="";renderCart();closeCartModal()});
+$("#confirmOrder").addEventListener("click",()=>{if(!cart.length)return;cart.length=0;selectedPromo="";renderCart();$("#cartModal").hidden=true;$("#thankYouModal").hidden=false;document.body.classList.add("modal-open");$("#closeThankYou").focus()});
+function closeThankYou(){$("#thankYouModal").hidden=true;document.body.classList.remove("modal-open")}
+$("#closeThankYou").addEventListener("click",closeThankYou);
+$("#thankYouModal").addEventListener("click",e=>{if(e.target.id==="thankYouModal")closeThankYou()});
 $("#feedbackForm").addEventListener("submit",e=>{e.preventDefault();$("#formMessage").textContent="Thank you! Your feedback was recorded for this sample site.";e.target.reset()});
 $("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));$$("nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
 const sections=$$("main section[id]"),observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const a=$(`nav a[href="#${e.target.id}"]`);if(a){$$("nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active");document.title=a.textContent+" | Boba Bliss"}}}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(s=>observer.observe(s));$("#year").textContent=new Date().getFullYear();renderCart();
