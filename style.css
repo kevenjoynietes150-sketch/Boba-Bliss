@@ -70,3 +70,22 @@
 .review-discount{display:flex;justify-content:space-between;padding:8px 0;color:#66805c;font-size:11px}
 .review-discount b{color:#66805c}
 #confirmOrder:disabled{opacity:.5;cursor:not-allowed}
+
+/* Centered add-to-cart confirmation modal with blurred page backdrop */
+.add-modal-backdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(44,29,22,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:1;animation:modalFade .2s ease}
+.add-modal-backdrop[hidden]{display:none}
+.add-modal{position:relative;width:min(100%,410px);max-height:calc(100vh - 40px);overflow:auto;background:#fffdf9;border:1px solid #f0e2d8;border-radius:16px;padding:30px 28px 26px;text-align:center;box-shadow:0 25px 80px #2d1a1740;animation:modalPop .25s ease}
+.modal-close{position:absolute;right:14px;top:10px;border:0;background:transparent;color:#8b6d5d;font-size:28px;cursor:pointer;line-height:1}
+.modal-check{width:42px;height:42px;margin:0 auto 13px;border-radius:50%;display:grid;place-items:center;background:#e8f0df;color:#66805c;font-size:22px;font-weight:700}
+.add-modal .eyebrow{margin-bottom:8px}
+.add-modal h2{font-size:28px;margin:0 0 17px}
+.added-drink-image{width:126px;height:126px;object-fit:cover;border-radius:12px;background:#f5e5d9;box-shadow:0 8px 22px #5b392b18}
+.added-drink-name{font:700 19px "Playfair Display",serif;margin:13px 0 5px;color:#4a3025}
+.added-drink-details{font-size:11px;color:#92796b;margin:0 0 8px}
+.added-drink-price{display:block;font-size:17px;color:#a65f50;margin-bottom:20px}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-actions .button{padding:13px 10px}
+body.modal-open{overflow:hidden}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+@keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.add-modal{padding:26px 20px 20px}.add-modal h2{font-size:25px}.modal-actions{grid-template-columns:1fr}}
