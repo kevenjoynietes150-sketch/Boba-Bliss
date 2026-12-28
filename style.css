@@ -131,3 +131,15 @@ body.modal-open{overflow:hidden}
 #confirmOrder:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 @keyframes orderDoneFadeIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#confirmOrder{animation:none;transition:none}}
+
+
+/* Centered final thank-you confirmation with the same blurred backdrop as cart */
+.thankyou-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(44,29,22,.45);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:modalFade .25s ease}
+.thankyou-backdrop[hidden]{display:none}
+.thankyou-modal{width:min(100%,430px);padding:38px 30px 30px;text-align:center;background:#fffdf9;border:1px solid #f0e2d8;border-radius:18px;box-shadow:0 25px 80px #2d1a1740;animation:modalPop .3s ease}
+.thankyou-modal .modal-check{width:58px;height:58px;font-size:28px;margin-bottom:17px}
+.thankyou-modal .eyebrow{margin:0 0 9px}
+.thankyou-modal h2{font:700 clamp(25px,5vw,32px) "Playfair Display",serif;color:#4a3025;margin:0 0 12px}
+.thankyou-modal p:not(.eyebrow){font-size:13px;line-height:1.7;color:#92796b;margin:0 0 24px}
+.thankyou-modal .button{max-width:230px;margin:0 auto;padding:14px 22px}
+@media(max-width:480px){.thankyou-modal{padding:32px 22px 24px}}
