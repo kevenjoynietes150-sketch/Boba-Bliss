@@ -233,53 +233,18 @@ $("#closeThankYou").addEventListener("click",closeThankYou);
 $("#thankYouModal").addEventListener("click",e=>{
   if(e.target.id==="thankYouModal")closeThankYou()
 });
-$("#feedbackForm").addEventListener("submit",async e=>{
+$("#feedbackForm").addEventListener("submit",e=>{
   e.preventDefault();
 
   const form=e.target;
   const message=$("#formMessage");
-  const button=$("#feedbackSubmit");
-  const formData=new FormData(form);
 
-  message.textContent="Sending your feedback...";
+  if(!form.reportValidity())return;
+
+  // Demo only: this form does not send or store customer information.
+  message.textContent="Thank you for sharing your feedback! ♡ (Demo form — nothing was emailed.)";
   message.classList.remove("form-message-error");
-  button.disabled=true;
-  button.textContent="Sending...";
-
-  try{
-    const response=await fetch("https://formsubmit.co/ajax/Kevenjoynietes150@gmail.com",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "Accept":"application/json"
-      },
-      body:JSON.stringify({
-        name:formData.get("name"),
-        email:formData.get("email"),
-        message:formData.get("message"),
-        _subject:"New Boba Bliss customer feedback",
-        _template:"table",
-        _honey:formData.get("_honey")
-      })
-    });
-
-    const result=await response.json();
-
-    if(!response.ok||result.success===false||result.success==="false"){
-      throw new Error(result.message||"The feedback could not be sent.");
-    }
-
-    message.textContent="Thank you! Your feedback was sent successfully. ♡";
-    form.reset();
-  }
-  catch(error){
-    message.textContent="Sorry, we couldn't send your feedback. Please try again in a moment.";
-    message.classList.add("form-message-error");
-  }
-  finally{
-    button.disabled=false;
-    button.textContent="Send feedback →";
-  }
+  form.reset();
 });
 $("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
 $$("nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
