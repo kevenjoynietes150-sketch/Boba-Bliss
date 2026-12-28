@@ -168,3 +168,28 @@ body.dark-mode footer{background-color:#24201d}
 body.dark-mode .hero{background-image:radial-gradient(ellipse at 78% 42%,#40312b,transparent 45%)}
 body.dark-mode .theme-toggle{background:#fff8f0;border-color:#d9c7b9;color:#5b392b}
 
+
+
+/* Improve text contrast in dark mode while keeping light cards readable */
+body.dark-mode .site-header nav a,
+body.dark-mode .hero h1,
+body.dark-mode .hero-note b,
+body.dark-mode .hero-note small,
+body.dark-mode .section-heading h2,
+body.dark-mode .section-heading>p,
+body.dark-mode .about-copy h2,
+body.dark-mode .about-copy>p:not(.eyebrow),
+body.dark-mode .store-details b,
+body.dark-mode .contact-section h2,
+body.dark-mode .contact-section>div>p:not(.eyebrow),
+body.dark-mode footer p,
+body.dark-mode footer>span {
+  color:#f3dfd0;
+}
+body.dark-mode .hero-text,
+body.dark-mode .hero-bottom {
+  color:#d8c2b4;
+}
+body.dark-mode .contact-details {
+  color:#f0c9b7;
+}
